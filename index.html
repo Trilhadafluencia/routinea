@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inglês Imersivo - Shadowing</title>
+    <!-- Tailwind CSS para Estilização -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React e Babel para renderização no navegador -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Playfair+Display:italic,wght@700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #fffbf6; }
+        .font-serif { font-family: 'Playfair+Display', serif; }
+        /* Esconder scrollbar mas manter funcionalidade */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Componente de Ícone SVG (Corrigido para usar Fragments em elementos adjacentes)
+        const Icon = ({ name, size = 20, className = "" }) => {
+            const icons = {
+                list: <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />,
+                repeat: <path d="m17 2 4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3" />,
+                book: <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" />,
+                award: (
+                    <React.Fragment>
+                        <circle cx="12" cy="8" r="7" />
+                        <path d="M8.21 13.89 7 23l5-3 5 3-1.21-9.11" />
+                    </React.Fragment>
+                ),
+                check: <polyline points="20 6 9 17 4 12" />
+            };
+            return (
+                <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                    {icons[name]}
+                </svg>
+            );
+        };
+
+        const App = () => {
+            const [activeTab, setActiveTab] = useState('transcript');
+            const [completedSteps, setCompletedSteps] = useState({});
+            const [showModal, setShowModal] = useState(false);
+
+            const colors = {
+                darkBlue: '#0a2742',
+                lightBlue: '#a8c4dc',
+                terracotta: '#a61e00',
+                champagne: '#e2b07e',
+            };
+
+            const shadowingSteps = [
+                { id: 1, text: "I'm Alexandra Zatarain and I'm the co-founder of Eight.", focus: "Contrações (I'm) e fluidez." },
+                { id: 2, text: "Matteo prepares a glass of water, lemon, and turmeric while I check our sleep stats in the Eight app.", focus: "Entonação de lista." },
+                { id: 3, text: "We exercise in the morning, which powers us through the day and improves our sleep quality.", focus: "Ligação de palavras (word linking)." },
+                { id: 4, text: "We gain 20 to 30 minutes from avoiding the subway.", focus: "Pronúncia de números." },
+                { id: 5, text: "I keep team meetings brief by focusing on what's working, what's not, and what's next.", focus: "Ritmo e pausas." },
+                { id: 6, text: "Sleep is the means to an end for a productive life.", focus: "Expressão idiomática." }
+            ];
+
+            const toggleStep = (id) => {
+                setCompletedSteps(prev => ({ ...prev, [id]: !prev[id] }));
+            };
+
+            return (
+                <div className="min-h-screen flex flex-col">
+                    {/* Header */}
+                    <header className="bg-white border-b-2 sticky top-0 z-30" style={{ borderColor: colors.champagne }}>
+                        <div className="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+                            <h1 className="text-xl font-black uppercase tracking-tighter" style={{ color: colors.darkBlue }}>
+                                Inglês <span style={{ color: colors.terracotta }}>Shadowing</span>
+                            </h1>
+                            <div className="flex gap-2">
+                                <span className="hidden md:block text-[10px] font-bold bg-gray-100 px-2 py-1 rounded text-gray-500">FORBES SERIES</span>
+                            </div>
+                        </div>
+                    </header>
+
+                    <main className="flex-1 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+                        
+                        {/* Lado Esquerdo: Vídeo Fixo */}
+                        <div className="lg:col-span-5 p-4 lg:p-8">
+                            <div className="lg:sticky lg:top-24 space-y-6">
+                                <div className="aspect-video bg-black rounded-xl overflow-hidden shadow-2xl border-4" style={{ borderColor: colors.darkBlue }}>
+                                    <iframe
+                                        width="100%"
+                                        height="100%"
+                                        src="https://www.youtube.com/embed/wufFIb8O2N4"
+                                        frameBorder="0"
+                                        allowFullScreen
+                                    ></iframe>
+                                </div>
+                                <div className="hidden lg:block bg-white p-6 rounded-xl border shadow-sm">
+                                    <h3 className="font-bold mb-2 flex items-center gap-2" style={{ color: colors.darkBlue }}>
+                                        <Icon name="award" size={18} className="text-[#a61e00]" /> Guia de Estudo
+                                    </h3>
+                                    <p className="text-sm text-gray-600">Ouça a Alexandra na lateral e acompanhe o texto. Marque os segmentos que já consegue repetir com a mesma velocidade que ela.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Lado Direito: Conteúdo */}
+                        <div className="lg:col-span-7 p-4 lg:p-8">
+                            <div className="bg-white rounded-2xl shadow-lg border border-gray-100 flex flex-col h-[700px]">
+                                <nav className="flex bg-gray-50 border-b">
+                                    <button 
+                                        onClick={() => setActiveTab('transcript')}
+                                        className={`flex-1 py-4 flex justify-center items-center gap-2 font-bold text-sm transition-all ${activeTab === 'transcript' ? 'bg-white border-b-4 border-[#a61e00] text-[#0a2742]' : 'text-gray-400 hover:bg-gray-100'}`}
+                                    >
+                                        <Icon name="list" size={16} /> TEXTO CORRIDO
+                                    </button>
+                                    <button 
+                                        onClick={() => setActiveTab('shadowing')}
+                                        className={`flex-1 py-4 flex justify-center items-center gap-2 font-bold text-sm transition-all ${activeTab === 'shadowing' ? 'bg-white border-b-4 border-[#a61e00] text-[#0a2742]' : 'text-gray-400 hover:bg-gray-100'}`}
+                                    >
+                                        <Icon name="repeat" size={16} /> SHADOWING
+                                    </button>
+                                </nav>
+
+                                <div className="flex-1 overflow-y-auto p-6 lg:p-10 no-scrollbar">
+                                    {activeTab === 'transcript' ? (
+                                        <div className="space-y-8 animate-in fade-in">
+                                            <p className="text-2xl font-serif leading-relaxed text-gray-800 border-l-4 pl-6" style={{ borderColor: colors.champagne }}>
+                                                "I'm Alexandra Zatarain and I'm the co-founder of Eight. My husband and I co-founded the company so our morning routine is spent together."
+                                            </p>
+                                            <p className="text-2xl font-serif leading-relaxed text-gray-800 border-l-4 pl-6" style={{ borderColor: colors.lightBlue }}>
+                                                "Matteo prepares a glass of water lemon and turmeric while I check our sleep stats in the Eight app. I don't drink coffee so the espresso is from Matteo only."
+                                            </p>
+                                            <p className="text-2xl font-serif leading-relaxed text-gray-800 border-l-4 pl-6" style={{ borderColor: colors.champagne }}>
+                                                "We exercise in the morning which powers us through the day and improves our sleep quality. After that we get ready and hop on our Vespa to commute to work."
+                                            </p>
+                                        </div>
+                                    ) : (
+                                        <div className="space-y-4">
+                                            {shadowingSteps.map(step => (
+                                                <div 
+                                                    key={step.id}
+                                                    onClick={() => toggleStep(step.id)}
+                                                    className={`p-6 rounded-xl border-2 cursor-pointer transition-all ${completedSteps[step.id] ? 'bg-green-50 border-green-200' : 'bg-white border-gray-100 hover:border-blue-200'}`}
+                                                >
+                                                    <div className="flex justify-between items-start">
+                                                        <div>
+                                                            <p className="text-lg font-bold text-[#0a2742] mb-1">"{step.text}"</p>
+                                                            <p className="text-xs text-gray-400 uppercase font-bold tracking-widest">Foco: {step.focus}</p>
+                                                        </div>
+                                                        {completedSteps[step.id] && <Icon name="check" className="text-green-500" />}
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+
+                                <div className="p-6 bg-gray-50 border-t">
+                                    <button 
+                                        className="w-full py-4 rounded-xl text-white font-black text-lg shadow-xl flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all"
+                                        style={{ backgroundColor: colors.terracotta }}
+                                        onClick={() => setShowModal(true)}
+                                    >
+                                        FINALIZAR SESSÃO
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </main>
+
+                    {/* Modal Customizado */}
+                    {showModal && (
+                        <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+                            <div className="bg-white rounded-2xl p-8 max-w-sm w-full text-center shadow-2xl">
+                                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4 text-green-600">
+                                    <Icon name="award" size={32} />
+                                </div>
+                                <h2 className="text-2xl font-bold mb-2" style={{ color: colors.darkBlue }}>Sessão Concluída!</h2>
+                                <p className="text-gray-500 mb-6">Excelente trabalho. O seu progresso em shadowing está a evoluir.</p>
+                                <button 
+                                    className="w-full py-3 rounded-lg text-white font-bold"
+                                    style={{ backgroundColor: colors.darkBlue }}
+                                    onClick={() => setShowModal(false)}
+                                >
+                                    Continuar a Praticar
+                                </button>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
